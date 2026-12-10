@@ -25,6 +25,7 @@ Desktop.ini
 *.sublime-workspace
 
 # Node (на случай, если появится сборка)
+.npm-cache/
 node_modules/
 npm-debug.log*
 yarn-debug.log*
