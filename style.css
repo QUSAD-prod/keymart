@@ -45,15 +45,6 @@ input {
   width: 1240px;
   margin: 0 auto;
 }
-/* Montserrat для логотипов и заголовков */
-.logo,
-.promo_title,
-.platform_name,
-.section_title,
-.footer_logo {
-  font-family: "Montserrat", Arial, sans-serif;
-  font-weight: 800;
-}
 /* Шапка */
 .header {
   position: fixed;
@@ -72,6 +63,8 @@ input {
 }
 .logo {
   width: 167px;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
   font-size: 32px;
   color: #dfdfdf;
 }
@@ -100,14 +93,14 @@ input {
   gap: 4px;
   border: none;
   background-color: transparent;
-  color: #dfdfdf;
   cursor: pointer;
+  color: #dfdfdf;
 }
 .dropdown_content {
   display: none;
   position: absolute;
   top: 100%;
-  left: -25px;
+  left: -24px;
   padding-top: 16px;
   z-index: 1;
 }
@@ -126,8 +119,10 @@ input {
   color: #dfdfdf;
 }
 .dropdown_list a:hover {
-  background-color: rgba(255, 255, 255, 0.08);
   color: #fff;
+}
+.dropdown_list a:hover {
+  background-color: rgba(255, 255, 255, 0.08);
 }
 .dropdown:hover .dropdown_content {
   display: block;
@@ -178,6 +173,7 @@ input {
 .first_screen {
   display: flex;
   flex-direction: column;
+  gap: 0;
   min-height: 100vh;
   padding-top: 98px;
 }
@@ -186,9 +182,10 @@ input {
   flex-grow: 1;
   display: flex;
   align-items: center;
-  padding: 24px 0 71px;
-  color: #fff;
+  gap: 0;
+  padding: 24px 0 72px;
   background-color: #000;
+  color: #fff;
   background-image: linear-gradient(to right, #000 6%, rgba(0, 0, 0, 0) 65%), url("assets/hero_background.jpg");
   background-repeat: no-repeat;
   background-position: center;
@@ -196,6 +193,8 @@ input {
 }
 .promo_title {
   width: 715px;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
   font-size: 56px;
   line-height: 56px;
 }
@@ -207,15 +206,15 @@ input {
 }
 .primary_button {
   display: block;
-  width: 210px;
-  margin-top: 36px;
+  width: 216px;
   padding: 16px 0;
   border-radius: 62px;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 36px;
   background-color: #fff;
   color: #000;
-  font-weight: 500;
   line-height: 20px;
-  text-align: center;
 }
 .primary_button:hover {
   background-color: #dfdfdf;
@@ -227,7 +226,7 @@ input {
 }
 /* вертикальная линия перед второй и третьей цифрой */
 .achievement + .achievement {
-  padding-left: 31px;
+  padding-left: 32px;
   border-left: 2px solid rgba(255, 255, 255, 0.25);
 }
 .achievement_value {
@@ -246,8 +245,8 @@ input {
 }
 .platforms_list {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   height: 122px;
 }
 .platform {
@@ -259,15 +258,19 @@ input {
   opacity: 0.7;
 }
 .platform_name {
-  font-size: 25px;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 24px;
 }
 /* Заголовки секций */
 .section_title {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
   font-size: 48px;
 }
 /* Секции товаров */
 .products_section {
-  padding-top: 64px;
+  padding: 64px 0 0;
 }
 .products_grid {
   display: flex;
@@ -298,10 +301,10 @@ input {
 }
 .product_card_title {
   margin-top: 14px;
-  overflow: hidden;
   font-size: 20px;
   font-weight: 700;
-  line-height: 26px;
+  line-height: 22px;
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -315,6 +318,7 @@ input {
   display: flex;
   align-items: center;
   gap: 4px;
+  height: 21px;
 }
 .product_card_stars img {
   width: 22px;
@@ -325,13 +329,13 @@ input {
   height: 21px;
 }
 .product_card_rating_value {
-  font-size: 15px;
-  color: rgba(0, 0, 0, 0.55);
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
 }
 .product_card_price {
   display: flex;
-  align-items: baseline;
   gap: 10px;
+  align-items: baseline;
   margin-top: 6px;
 }
 .product_card_price_current {
@@ -347,13 +351,13 @@ input {
 .secondary_button {
   display: block;
   width: 216px;
-  margin: 48px auto 0;
   padding: 16px 0;
-  border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 62px;
-  font-size: 16px;
   font-weight: 500;
   text-align: center;
+  margin: 48px auto 0;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 16px;
 }
 .secondary_button:hover {
   border-color: #000;
@@ -373,8 +377,8 @@ input {
   animation-timing-function: ease-in-out;
 }
 /* 9 карточек по 400px, на экране 3. Шаг — одна карточка: 400px + 20px = 420px.
-   7 положений: 0, -420, -840, -1260, -1680, -2100, -2520px.
-   Появление — до 2%, затухание — с 97% до 100%. */
+   7 положений по 13% цикла: появление — до 2%, затухание — с 97% до 100%.
+   Средние шаги 1–5 генерирует цикл, первый и последний — вручную. */
 @keyframes reviews_slide {
   0% {
     transform: translateX(0);
@@ -424,21 +428,21 @@ input {
   flex-shrink: 0;
   width: 400px;
   min-height: 240px;
-  padding: 27px 31px;
+  padding: 28px 32px;
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 20px;
 }
 .review_stars {
   display: flex;
   align-items: center;
-  gap: 7px;
-  height: 23px;
+  gap: 4px;
+  height: 21px;
 }
 .review_author {
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-top: 15px;
+  margin-top: 14px;
 }
 .review_name {
   font-size: 20px;
@@ -453,7 +457,7 @@ input {
 }
 /* Подвал */
 .footer {
-  padding: 32px 0 22px;
+  padding: 32px 0 24px;
   background-color: #000;
   color: #fff;
 }
@@ -465,11 +469,13 @@ input {
 .footer_brand {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 12px;
+  align-items: flex-start;
 }
 .footer_logo {
-  font-size: 33px;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 32px;
 }
 .footer_slogan {
   width: 248px;
@@ -480,7 +486,7 @@ input {
 .footer_column {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 24px;
 }
 .footer_column_faq {
   min-width: 165px;
@@ -488,15 +494,15 @@ input {
 .footer_title {
   font-size: 16px;
   font-weight: 500;
-  line-height: 18px;
+  line-height: 20px;
   letter-spacing: 3px;
   text-transform: uppercase;
 }
 .footer_links {
   display: flex;
   flex-direction: column;
-  gap: 19px;
-  line-height: 19px;
+  gap: 20px;
+  line-height: 20px;
 }
 .footer_links a {
   color: rgba(255, 255, 255, 0.6);
@@ -506,7 +512,7 @@ input {
 }
 .footer_bottom {
   margin-top: 32px;
-  padding-top: 19px;
+  padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 .footer_copyright {

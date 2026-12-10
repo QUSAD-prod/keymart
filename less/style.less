@@ -1,26 +1,19 @@
-// --- Палитра ---
-@black:      #000;
-@white:      #fff;
-@dark:       #151515;
-@dark-hover: #1c1c1c;
-@gray-text:  #dfdfdf;
-@gray-muted: #999;
-@light:      #f3f3f3;
+@import url(global_vars.less);
+@import url(mixins.less);
 
 /* Шрифты */
 
 @font-face {
-    font-family: "Montserrat";
+    font-family: @font-brand-name;
     src: url("fonts/Montserrat/static/Montserrat-ExtraBold.ttf");
-    font-weight: 800;
+    font-weight: @font-weight-brand;
 }
 
 @font-face {
-    font-family: "Inter";
+    font-family: @font-base-name;
     src: url("fonts/Inter/Inter-VariableFont_opsz,wght.ttf");
     font-weight: 100 900;
 }
-
 
 /* Общие стили */
 
@@ -31,14 +24,14 @@
 }
 
 html {
-    scroll-padding-top: 98px;
+    scroll-padding-top: @header-height;
 }
 
 body {
-    min-width: 1288px;
-    font-family: "Inter", Arial, sans-serif;
+    min-width: @page-min-width;
+    font-family: @font-base;
     font-optical-sizing: none;
-    font-size: 16px;
+    font-size: @font-size-base;
     color: @black;
     background-color: @white;
 }
@@ -63,22 +56,9 @@ input {
 }
 
 .container {
-    width: 1240px;
+    width: @content-width;
     margin: 0 auto;
 }
-
-
-/* Montserrat для логотипов и заголовков */
-
-.logo,
-.promo_title,
-.platform_name,
-.section_title,
-.footer_logo {
-    font-family: "Montserrat", Arial, sans-serif;
-    font-weight: 800;
-}
-
 
 /* Шапка */
 
@@ -87,41 +67,29 @@ input {
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 10;
+    z-index: @z-header;
     background-color: @black;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    box-shadow: @shadow-header;
 }
 
 .header_container {
-    display: flex;
-    align-items: center;
-    gap: 40px;
-    height: 98px;
+    .flex-center(40px);
+    height: @header-height;
 }
 
 .logo {
     width: 167px;
-    font-size: 32px;
-    color: @gray-text;
-}
-
-.logo:hover {
-    color: @white;
+    .brand-title(@font-size-logo);
+    .gray-link();
 }
 
 .nav_list {
-    display: flex;
-    align-items: center;
-    gap: 24px;
+    .flex-center(24px);
 }
 
 .nav_list > li > a {
-    color: @gray-text;
+    .gray-link();
     white-space: nowrap;
-}
-
-.nav_list > li > a:hover {
-    color: @white;
 }
 
 
@@ -132,20 +100,16 @@ input {
 }
 
 .dropdown_btn {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    border: none;
-    background-color: transparent;
+    .flex-center(4px);
+    .ghost-button();
     color: @gray-text;
-    cursor: pointer;
 }
 
 .dropdown_content {
     display: none;
     position: absolute;
     top: 100%;
-    left: -25px;
+    left: -24px;
     padding-top: 16px;
     z-index: 1;
 }
@@ -153,22 +117,21 @@ input {
 .dropdown_list {
     min-width: 200px;
     padding: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
+    border: 1px solid @white-10;
+    border-radius: @radius-md;
     background-color: @dark;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: @shadow-dropdown;
 }
 
 .dropdown_list a {
     display: block;
     padding: 10px 16px;
-    border-radius: 8px;
-    color: @gray-text;
-}
+    border-radius: @radius-sm;
+    .gray-link();
 
-.dropdown_list a:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: @white;
+    &:hover {
+        background-color: @white-08;
+    }
 }
 
 .dropdown:hover .dropdown_content {
@@ -188,11 +151,9 @@ input {
 
 .search {
     flex-grow: 1;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    .flex-center(12px);
     padding: 12px 16px;
-    border-radius: 62px;
+    border-radius: @radius-pill;
     background-color: @dark;
 }
 
@@ -209,33 +170,26 @@ input {
 }
 
 .search_input::placeholder {
-    color: rgba(223, 223, 223, 0.6);
+    color: @gray-text-60;
     opacity: 1;
 }
 
 .header_actions {
-    display: flex;
-    gap: 14px;
+    .flex(14px);
 }
 
 .icon_button {
-    border: none;
-    background-color: transparent;
-    cursor: pointer;
-}
-
-.icon_button:hover {
-    opacity: 0.7;
+    .ghost-button();
+    .hover-fade();
 }
 
 
 /* Первый экран: баннер + платформы на всю высоту окна */
 
 .first_screen {
-    display: flex;
-    flex-direction: column;
+    .flex-column(0);
     min-height: 100vh;
-    padding-top: 98px;
+    padding-top: @header-height;
 }
 
 
@@ -243,41 +197,31 @@ input {
 
 .promo {
     flex-grow: 1;
-    display: flex;
-    align-items: center;
-    padding: 24px 0 71px;
-    color: @white;
-    background-color: @black;
-    background-image: linear-gradient(to right, @black 6%, rgba(0, 0, 0, 0) 65%), url("assets/hero_background.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
+    .flex-center(0);
+    padding: 24px 0 72px;
+    .dark-section();
+    background-image: linear-gradient(to right, @black 6%, fade(@black, 0%) 65%), url("assets/hero_background.jpg");
+    .background-cover();
 }
 
 .promo_title {
     width: 715px;
-    font-size: 56px;
-    line-height: 56px;
+    .brand-title(@font-size-promo);
+    line-height: @font-size-promo;
 }
 
 .promo_text {
     width: 480px;
     margin-top: 29px;
-    line-height: 22px;
-    color: rgba(255, 255, 255, 0.6);
+    .muted-text();
 }
 
 .primary_button {
-    display: block;
-    width: 210px;
+    .pill-button(@button-width);
     margin-top: 36px;
-    padding: 16px 0;
-    border-radius: 62px;
     background-color: @white;
     color: @black;
-    font-weight: 500;
-    line-height: 20px;
-    text-align: center;
+    line-height: @line-height-sm;
 }
 
 .primary_button:hover {
@@ -285,70 +229,59 @@ input {
 }
 
 .achievements {
-    display: flex;
-    gap: 32px;
+    .flex(32px);
     margin-top: 48px;
 }
 
 /* вертикальная линия перед второй и третьей цифрой */
 
 .achievement + .achievement {
-    padding-left: 31px;
-    border-left: 2px solid rgba(255, 255, 255, 0.25);
+    padding-left: 32px;
+    border-left: 2px solid @white-25;
 }
 
 .achievement_value {
     margin-bottom: -2px;
-    font-size: 40px;
-    font-weight: 700;
+    .bold-text(@font-size-stat);
 }
 
 .achievement_label {
-    line-height: 22px;
-    color: rgba(255, 255, 255, 0.6);
+    .muted-text();
 }
 
 
 /* Платформы */
 
 .platforms {
-    background-color: @black;
-    color: @white;
+    .dark-section();
 }
 
 .platforms_list {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    .flex-between();
     height: 122px;
 }
 
 .platform {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.platform:hover {
-    opacity: 0.7;
+    .flex-center(10px);
+    .hover-fade();
 }
 
 .platform_name {
-    font-size: 25px;
+    .brand-title(@font-size-lg);
 }
 
 
 /* Заголовки секций */
 
 .section_title {
-    font-size: 48px;
+    .brand-title(@font-size-section);
 }
 
 
 /* Секции товаров */
 
 .products_section {
-    padding-top: 64px;
+    .section-padding(64px);
 }
 
 .products_grid {
@@ -359,7 +292,7 @@ input {
 }
 
 .product_card {
-    width: 295px;
+    width: @product-card-size;
 }
 
 .product_card_link {
@@ -367,16 +300,14 @@ input {
 }
 
 .product_card_image {
-    height: 295px;
+    height: @product-card-size;
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: @radius-lg;
     background-color: @light;
 }
 
 .product_card_image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    .cover-image();
     transition: transform 0.4s;
 }
 
@@ -386,56 +317,45 @@ input {
 
 .product_card_title {
     margin-top: 14px;
-    overflow: hidden;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 26px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    .bold-text(@font-size-md);
+    line-height: @line-height-base;
+    .text-ellipsis();
 }
 
 .product_card_rating {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    .flex-center(6px);
     margin-top: 6px;
 }
 
 .product_card_stars {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+    .stars();
 }
 
 .product_card_stars img {
-    width: 22px;
-    height: 21px;
+    .star-size(22px);
 }
 
 .product_card_stars .product_star_half {
-    width: 11px;
-    height: 21px;
+    .star-size(11px);
 }
 
 .product_card_rating_value {
-    font-size: 15px;
-    color: rgba(0, 0, 0, 0.55);
+    font-size: @font-size-xs;
+    color: @black-60;
 }
 
 .product_card_price {
-    display: flex;
+    .flex(10px);
     align-items: baseline;
-    gap: 10px;
     margin-top: 6px;
 }
 
 .product_card_price_current {
-    font-size: 24px;
-    font-weight: 700;
+    .bold-text(@font-size-lg);
 }
 
 .product_card_price_old {
-    font-size: 20px;
+    font-size: @font-size-md;
     color: @gray-muted;
     text-decoration: line-through;
 }
@@ -443,15 +363,10 @@ input {
 /* Кнопка «Смотреть все» */
 
 .secondary_button {
-    display: block;
-    width: 216px;
+    .pill-button(@button-width);
     margin: 48px auto 0;
-    padding: 16px 0;
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    border-radius: 62px;
-    font-size: 16px;
-    font-weight: 500;
-    text-align: center;
+    border: 1px solid @black-10;
+    font-size: @font-size-base;
 }
 
 .secondary_button:hover {
@@ -465,20 +380,29 @@ input {
 
 .reviews {
     overflow: hidden;
-    padding: 72px 0 43px;
+    .section-padding(72px; 43px);
 }
 
 .reviews_track {
-    display: flex;
-    gap: 20px;
+    .flex(20px);
     margin-top: 40px;
-    animation: reviews_slide 30s infinite;
+    animation: reviews_slide @slider-duration infinite;
     animation-timing-function: ease-in-out;
 }
 
 /* 9 карточек по 400px, на экране 3. Шаг — одна карточка: 400px + 20px = 420px.
-   7 положений: 0, -420, -840, -1260, -1680, -2100, -2520px.
-   Появление — до 2%, затухание — с 97% до 100%. */
+   7 положений по 13% цикла: появление — до 2%, затухание — с 97% до 100%.
+   Средние шаги 1–5 генерирует цикл, первый и последний — вручную. */
+
+.slide-step(@i) when (@i < 6) {
+    @from: @i * 13% + 3%;
+    @to: @i * 13% + 13%;
+    @{from}, @{to} {
+        transform: translateX(-@review-step * @i);
+        opacity: 1;
+    }
+    .slide-step(@i + 1);
+}
 
 @keyframes reviews_slide {
     0% {
@@ -489,109 +413,75 @@ input {
         transform: translateX(0);
         opacity: 1;
     }
-    16%, 26% {
-        transform: translateX(-420px);
-        opacity: 1;
-    }
-    29%, 39% {
-        transform: translateX(-840px);
-        opacity: 1;
-    }
-    42%, 52% {
-        transform: translateX(-1260px);
-        opacity: 1;
-    }
-    55%, 65% {
-        transform: translateX(-1680px);
-        opacity: 1;
-    }
-    68%, 78% {
-        transform: translateX(-2100px);
-        opacity: 1;
-    }
+    .slide-step(1);
     81%, 97% {
-        transform: translateX(-2520px);
+        transform: translateX(-@review-step * 6);
         opacity: 1;
     }
     100% {
-        transform: translateX(-2520px);
+        transform: translateX(-@review-step * 6);
         opacity: 0;
     }
 }
 
 .review_card {
     flex-shrink: 0;
-    width: 400px;
+    width: @review-card-width;
     min-height: 240px;
-    padding: 27px 31px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 20px;
+    padding: 28px 32px;
+    border: 1px solid @black-10;
+    border-radius: @radius-lg;
 }
 
 .review_stars {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    height: 23px;
+    .stars();
 }
 
 .review_author {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin-top: 15px;
+    .flex-center(4px);
+    margin-top: 14px;
 }
 
 .review_name {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 22px;
+    .bold-text(@font-size-md);
+    line-height: @line-height-base;
 }
 
 .review_text {
     width: 334px;
     margin-top: 12px;
-    line-height: 22px;
-    color: rgba(0, 0, 0, 0.6);
+    .muted-text(@black-60);
 }
 
 
 /* Подвал */
 
 .footer {
-    padding: 32px 0 22px;
-    background-color: @black;
-    color: @white;
+    .section-padding(32px; 24px);
+    .dark-section();
 }
 
 .footer_top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    .flex-between(flex-start);
 }
 
 .footer_brand {
-    display: flex;
-    flex-direction: column;
+    .flex-column(12px);
     align-items: flex-start;
-    gap: 12px;
 }
 
 .footer_logo {
-    font-size: 33px;
+    .brand-title(@font-size-logo);
 }
 
 .footer_slogan {
     width: 248px;
-    font-size: 14px;
-    line-height: 22px;
-    color: rgba(255, 255, 255, 0.6);
+    font-size: @font-size-xs;
+    .muted-text();
 }
 
 .footer_column {
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
+    .flex-column(24px);
 }
 
 .footer_column_faq {
@@ -599,35 +489,30 @@ input {
 }
 
 .footer_title {
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 18px;
+    font-size: @font-size-base;
+    font-weight: @font-weight-medium;
+    line-height: @line-height-sm;
     letter-spacing: 3px;
     text-transform: uppercase;
 }
 
 .footer_links {
-    display: flex;
-    flex-direction: column;
-    gap: 19px;
-    line-height: 19px;
+    .flex-column(20px);
+    line-height: @line-height-sm;
 }
 
 .footer_links a {
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.footer_links a:hover {
-    color: @white;
+    color: @white-60;
+    .hover-white();
 }
 
 .footer_bottom {
     margin-top: 32px;
-    padding-top: 19px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 20px;
+    border-top: 1px solid @white-20;
 }
 
 .footer_copyright {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.6);
+    font-size: @font-size-xs;
+    color: @white-60;
 }
