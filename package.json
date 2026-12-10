@@ -1,0 +1,15 @@
+{
+  "name": "keymart",
+  "version": "1.0.0",
+  "description": "Интернет-магазин цифровых товаров KEYMART (сборка стилей через Grunt + LESS)",
+  "private": true,
+  "scripts": {
+    "grunt": "grunt"
+  },
+  "devDependencies": {
+    "grunt": "^1.6.3",
+    "grunt-contrib-less": "^3.0.0",
+    "grunt-contrib-watch": "^1.1.0",
+    "grunt-contrib-connect": "^5.0.1"
+  }
+}
