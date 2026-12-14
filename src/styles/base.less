@@ -1,0 +1,100 @@
+/* Шрифты */
+
+@font-face {
+    font-family: @font-brand-name;
+    src: url("/fonts/Montserrat/static/Montserrat-ExtraBold.ttf");
+    font-weight: @font-weight-brand;
+}
+
+@font-face {
+    font-family: @font-base-name;
+    src: url("/fonts/Inter/Inter-VariableFont_opsz,wght.ttf");
+    font-weight: 100 900;
+}
+
+/* Общие стили */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-top: @header-height;
+}
+
+body {
+    min-width: @page-min-width;
+    font-family: @font-base;
+    font-optical-sizing: none;
+    font-size: @font-size-base;
+    color: @black;
+    background-color: @white;
+}
+
+ul {
+    list-style-type: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+.container {
+    width: @content-width;
+    margin: 0 auto;
+}
+
+.section_title {
+    .brand-title(@font-size-section);
+}
+
+/* Кнопки */
+
+.primary_button {
+    .pill-button(@button-width);
+    background-color: @white;
+    color: @black;
+    line-height: @line-height-sm;
+}
+
+.primary_button:hover {
+    background-color: @gray-text;
+}
+
+.secondary_button {
+    .pill-button(@button-width);
+    border: 1px solid @black-10;
+    font-size: @font-size-base;
+}
+
+.secondary_button:hover {
+    border-color: @black;
+    background-color: @black;
+    color: @white;
+}
+
+.dark_button {
+    .pill-button(@button-width);
+    border: none;
+    background-color: @black;
+    color: @white;
+    line-height: @line-height-sm;
+    cursor: pointer;
+}
+
+.dark_button:hover {
+    background-color: @dark-hover;
+}

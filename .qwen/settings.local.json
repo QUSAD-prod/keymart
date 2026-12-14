@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(find . -path ./node_modules -prune -o -type f \\\\\\( -name \"*.scss\" -o -name \"*.sass\" -o -name \"*.less\" -o -name \"*.css\" \\\\\\) -print | head -50)",
-      "Bash(find . -name \"*.less\" -not -path \"./node_modules/*\" | head -50 && echo --- && ls)"
+      "Bash(find . -name \"*.less\" -not -path \"./node_modules/*\" | head -50 && echo --- && ls)",
+      "Bash(find . -type f -not -path './node_modules/*' -not -path './.git/*' | head -100)"
     ]
   }
 }

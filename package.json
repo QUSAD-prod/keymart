@@ -1,15 +1,21 @@
 {
   "name": "keymart",
   "version": "1.0.0",
-  "description": "Интернет-магазин цифровых товаров KEYMART (сборка стилей через Grunt + LESS)",
+  "description": "Интернет-магазин цифровых товаров KEYMART (Vue 3 + Vite + LESS)",
   "private": true,
+  "type": "module",
   "scripts": {
-    "grunt": "grunt"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
   },
   "devDependencies": {
-    "grunt": "^1.6.3",
-    "grunt-contrib-less": "^3.0.0",
-    "grunt-contrib-watch": "^1.1.0",
-    "grunt-contrib-connect": "^5.0.1"
+    "@vitejs/plugin-vue": "^6.0.0",
+    "less": "^4.4.0",
+    "vite": "^7.0.0"
   }
 }
